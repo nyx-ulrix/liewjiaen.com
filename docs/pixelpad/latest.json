@@ -1,7 +1,7 @@
 {
- "version": "1.0.0",
- "apk": "https://liewjiaen.com/pixelpad/PixelPad-1.0.0.apk",
- "exe": "https://liewjiaen.com/pixelpad/PixelPadDesk-1.0.0.exe",
+ "version": "1.0.1",
+ "apk": "https://liewjiaen.com/pixelpad/PixelPad-1.0.1.apk",
+ "exe": "https://liewjiaen.com/pixelpad/PixelPadDesk-1.0.1.exe",
  "sums": "https://liewjiaen.com/pixelpad/SHA256SUMS.txt",
  "page": "https://liewjiaen.com/pixelpad/"
 }
