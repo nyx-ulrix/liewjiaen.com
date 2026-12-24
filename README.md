@@ -1,166 +1,172 @@
-# Portfolio · liewjiaen.com
+# liewjiaen.com
 
-Malcolm Liew Jia En's portfolio: project cards on a 3D spiral that turns as you scroll, with the project names listed large in the corner, plus a Developer mode that works like a Linux terminal. It is a static site (HTML, CSS and one JavaScript module, no build step) hosted free on GitHub Pages, and a small dashboard on your PC edits it.
+**Malcolm Liew Jia En's portfolio: projects on a 3D spiral, with a terminal for developers.**
 
-- **Live site:** https://liewjiaen.com
-- **Add or edit entries:** double-click `Portfolio.cmd`, or read [ADDING-ENTRIES.md](ADDING-ENTRIES.md)
-- **Code map:** [graphify-out/GRAPH_REPORT.md](graphify-out/GRAPH_REPORT.md) (a knowledge graph of the code; open `graphify-out/graph.html` in a browser to explore it)
+[Live site](https://liewjiaen.com) · [Developer mode](https://liewjiaen.com/#dev) · [Visitor guide](documentation/USER_GUIDE.md) · [Architecture](documentation/ARCHITECTURE.md) · [Data and API](documentation/API.md) · [Decisions](documentation/DECISIONS.md) · [Troubleshooting](documentation/TROUBLESHOOTING.md)
 
-## Platforms this project needs
+![HTML](https://img.shields.io/badge/HTML-E34F26?logo=html5&logoColor=white)
+![CSS 3D](https://img.shields.io/badge/CSS_3D-663399?logo=css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-222222?logo=javascript&logoColor=F7DF1E)
+![Node.js](https://img.shields.io/badge/Node.js-417E38?logo=nodedotjs&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?logo=githubpages&logoColor=white)
+![Cloudflare DNS](https://img.shields.io/badge/Cloudflare_DNS-F38020?logo=cloudflare&logoColor=white)
 
-| Platform | What it does here | Where to find it |
-|---|---|---|
-| **GitHub** | Holds the code and all content. The dashboard's Publish button pushes here. | https://github.com/nyx-ulrix/liewjiaen.com (account `nyx-ulrix`) |
-| **GitHub Pages** | Hosts the site for free. It serves the `docs/` folder of the `main` branch at the custom domain `liewjiaen.com`, with HTTPS enforced, and rebuilds about a minute after each push. | Repository → Settings → Pages |
-| **Cloudflare** | The domain `liewjiaen.com` and its DNS: four `A` records pointing at GitHub Pages (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) and a `www` `CNAME` to `nyx-ulrix.github.io`, all set to "DNS only" (grey cloud) so GitHub can issue the HTTPS certificate. | https://dash.cloudflare.com → liewjiaen.com → DNS |
-| **Google Fonts** | Serves the typefaces: Host Grotesk (all Spiral view text), DM Mono (years) and JetBrains Mono (the terminal, where SF Mono isn't installed). No account needed. | fonts.googleapis.com |
-| **Your PC** | Node.js runs the dashboard (`server.js`, no npm packages). Git publishes. Any modern browser runs the dashboard, which also resizes your pictures before upload. | https://nodejs.org (LTS), https://git-scm.com |
-| *Optional* | GitHub CLI (`gh`) to watch Pages builds; Python with Pillow (and `opencv-python` for videos) for the portfolio-update skill's media script; Claude Code with the `portfolio-update` and `graphify` skills. | https://cli.github.com, `~/.claude/skills/` |
+A list of projects doesn't show recruiters much. This site lets them scroll through each project, watch it running and read how it was built. Developers can explore the same content with shell commands. It is plain HTML, CSS and JavaScript with no framework or build step. A small dashboard on the owner's computer edits the content and publishes it.
 
-Nothing else is involved: no backend, database, build step, analytics or paid service. Contact me is a `mailto:` link, so visitors write from their own mail app and the message lands in your Gmail.
+![The Spiral view: project cards on a 3D spiral with the current project's name in the corner](documentation/media/spiral.webp)
 
-## Architecture
+## Contents
+
+[Features](#features) · [Screens](#screens) · [Skills demonstrated](#skills-demonstrated) · [System diagram](#system-diagram) · [Data flow](#data-flow) · [Engineering trade-offs](#engineering-trade-offs) · [Tech stack](#tech-stack) · [Quickstart](#quickstart) · [Configuration](#configuration) · [Testing](#testing) · [Deployment](#deployment) · [Known limits](#known-limits) · [Project structure](#project-structure) · [Documentation](#documentation)
+
+## Features
+
+| Area | What it does |
+| --- | --- |
+| Spiral view | Turns a 3D spiral of project cards with the wheel, a swipe or the keyboard. The front card plays its video. |
+| Project pages | Open out of their card with pictures, videos, bullet points, a write-up and links. |
+| Developer mode | Works like a Linux terminal, with files, Tab completion, history and `grep` by skill. |
+| About and contact | Shows the summary, experience, education, hackathons and leadership, and opens the visitor's own mail app. |
+| Light and dark | Remembers a theme for each view. |
+| Reduced motion | Skips animations for visitors whose system asks for less motion. |
+| Dashboard | Edits projects and resume entries, resizes pictures and publishes with one button. It runs only on the owner's computer. |
+
+## Screens
+
+| Developer mode | Dashboard |
+| --- | --- |
+| ![Developer mode: a terminal with an ASCII-art name and suggested commands](documentation/media/developer-mode.webp) | ![The dashboard: project list, editing guide and publish button](documentation/media/dashboard.webp) |
+
+## Skills demonstrated
+
+| Skill | Where to see it |
+| --- | --- |
+| 3D interfaces without a library | `build()`, `tick()` and `draw()` in [`docs/app.js`](docs/app.js) place and turn the cards with CSS transforms |
+| Interaction design | `nudge()` and `aim()` turn the wheel, swipes, keys, hover and focus into one smooth movement |
+| Command-line design | The terminal in [`docs/app.js`](docs/app.js) has a virtual file system, command chaining and completion |
+| Accessibility | Keyboard control, Esc to close and [reduced-motion styles](docs/style.css) |
+| Securing a local server | [`server.js`](server.js) checks the host, a custom header, file names, paths and sizes, using no packages |
+| Safe file handling | `server.js` writes each save to a temporary file, then renames it into place |
+| Browser image processing | [`admin/admin.js`](admin/admin.js) makes WebP pictures, thumbnails and video posters before upload |
+
+## System diagram
 
 ```mermaid
 flowchart LR
-  subgraph PC["Your PC (local only)"]
-    CMD["Portfolio.cmd"] --> SRV["server.js<br/>Node, 127.0.0.1:7420"]
-    SRV -- "serves" --> ADM["admin/<br/>dashboard"]
-    ADM -- "PUT /api/data, POST /api/upload" --> SRV
+  subgraph PC["Owner's computer (local only)"]
+    ADM["Dashboard<br/>admin/"] -- "edits, uploads, publish" --> SRV["server.js<br/>127.0.0.1:7420"]
     SRV -- "writes" --> FILES[("docs/data.json<br/>docs/uploads/")]
-    ADM -- "POST /api/publish" --> SRV
   end
-  SRV -- "git add docs, commit, push" --> GH["GitHub<br/>nyx-ulrix/liewjiaen.com"]
-  GH -- "builds docs/ from main" --> PAGES["GitHub Pages"]
-  CF["Cloudflare DNS<br/>liewjiaen.com"] -- "A + CNAME records" --> PAGES
-  V["Visitor's browser"] -- "https://liewjiaen.com" --> CF
-  PAGES -- "index.html, app.js, style.css,<br/>data.json, uploads/" --> V
-  GF["Google Fonts"] -- "Host Grotesk, DM Mono,<br/>JetBrains Mono" --> V
+  SRV -- "git push" --> GH["GitHub repository"]
+  GH -- "docs/ folder of main" --> PAGES["GitHub Pages"]
+  CF["Cloudflare DNS<br/>liewjiaen.com"] -- "points to" --> PAGES
+  V["Visitor's browser"] -- "looks up the domain" --> CF
+  PAGES -- "HTML, CSS, JS, JSON, media" --> V
 ```
 
-Inside the site, `docs/index.html` loads one stylesheet and one module, and everything is drawn from `docs/data.json`:
+## Data flow
 
-```mermaid
-flowchart TB
-  IDX["index.html<br/>picks the view and theme before first paint"] --> APP["app.js"]
-  IDX --> CSS["style.css<br/>light and dark tokens"]
-  APP -- "fetch" --> DATA["data.json<br/>site, projects, resume"]
-  APP --> SPIRAL["Spiral view<br/>build, tick, draw"]
-  APP --> TITLES["Title list, counter and arrow"]
-  APP --> POPUP["Project popup<br/>media grid and viewer"]
-  APP --> ABOUT["About me drawer"]
-  APP --> CONTACT["Contact overlay"]
-  APP --> TERM["Developer mode terminal<br/>virtual file system and commands"]
-```
-
-## How the code works
-
-### Loading the page
-
-```mermaid
-flowchart TD
-  A["Visitor opens liewjiaen.com"] --> B{"Last view saved in this browser,<br/>or a link ending in dev?"}
-  B -- "Developer mode" --> C["Terminal, with its saved theme<br/>(dark the first time)"]
-  B -- "Spiral view" --> D["Spiral, with its saved theme<br/>(light the first time)"]
-  C --> E["app.js fetches data.json"]
-  D --> E
-  E --> F["Fill About me, the title list and the terminal's boot lines"]
-  F --> G["build(): place every card on the helix"]
-  G --> H["Every frame, tick() eases the spiral<br/>from six cards back into place"]
-```
-
-### Turning the spiral
-
-Cards sit on a helix: card *i* is turned `i × 40°` around the vertical axis, pushed out to the radius and dropped a little, so nine cards make a turn and turns never overlap. Each frame only the wrapper moves (`preserve-3d` inside a `perspective` stage).
-
-```mermaid
-flowchart TD
-  W["Mouse wheel or swipe<br/>(up, right or diagonal)"] --> N["nudge(): move the goal by part of a card"]
-  N --> S["After 140 ms of stillness,<br/>settle the goal on a whole card"]
-  K["Arrow or Page keys"] --> AIM["aim(i): goal = card i"]
-  T["Hover or Tab onto a card or name"] --> AIM
-  S --> L["tick(): position eases toward the goal"]
-  AIM --> L
-  L --> Q{"Did it move?"}
-  Q -- "no" --> L
-  Q -- "yes" --> D["draw(): turn and raise the wrapper, dim cards by depth,<br/>play the front card's video, slide and fade the three titles,<br/>update the counter and shorten the arrow"]
-  D --> L
-```
-
-### Opening a project
-
-```mermaid
-flowchart TD
-  C["Click a card or a project name"] --> L["launch(i)"]
-  L --> A["aim(i): turn its card to the front"]
-  A --> W{"Card in front<br/>(or 900 ms passed)?"}
-  W --> O["openProject(i): media grid, details,<br/>write-up and links"]
-  O --> F["The popup grows out of the card"]
-  F --> X["Closes on Esc, the x, a click outside,<br/>or resting on another card for 350 ms"]
-  X --> R["The card returns to the spiral"]
-```
-
-### Developer mode commands
-
-The terminal has a small Linux-style file system and a handful of familiar commands.
+Every view is drawn from one content file:
 
 ```mermaid
 flowchart LR
-  H["~ = /home/visitor"] --> PR["projects/<br/>one .md per project"]
-  H --> FILES["about.txt, contact.txt, skills.txt,<br/>experience.txt, education.txt,<br/>hackathons.txt, leadership.txt"]
+  EDIT["Edit in the dashboard"] --> DATA["docs/data.json"]
+  DATA -- "publish" --> LIVE["Live site"]
+  LIVE --> APP["app.js fetches data.json"]
+  APP --> S["Spiral and titles"]
+  APP --> P["Project popups"]
+  APP --> A["About and contact"]
+  APP --> T["Terminal files and grep"]
 ```
 
-```mermaid
-flowchart TD
-  I["Enter, a clicked link, or Tab to complete"] --> R["run(): echo the prompt, keep history,<br/>split chained commands"]
-  R --> E["exec() each part"]
-  E --> Q{"Is the first word a command?"}
-  Q -- "yes" --> CMD["ls, cd, pwd, cat, tree, grep, whoami, mail,<br/>history, echo, date, uname, man, clear, exit"]
-  Q -- "no" --> F{"Is it a file, a folder<br/>or a project name?"}
-  F -- "file or project" --> SHOW["Show it, as cat would"]
-  F -- "folder" --> CD["Go into it, as cd would"]
-  F -- "neither" --> NF["command not found"]
-  CMD --> P["print(): each block types itself in,<br/>without scrolling the view"]
-  SHOW --> P
-  NF --> P
+The [architecture guide](documentation/ARCHITECTURE.md) shows page loading, the spiral's movement, the popups, the terminal and publishing step by step.
+
+## Engineering trade-offs
+
+| Choice | Benefit | Cost |
+| --- | --- | --- |
+| [Static site with no build step](documentation/DECISIONS.md#adr-1-a-static-site-with-no-build-step) | No packages, builds or hosting bill | No type checking, and one large script |
+| [One JSON content file](documentation/DECISIONS.md#adr-2-keep-all-content-in-one-json-file) | A project is added once and appears in every view | One syntax error stops the page |
+| [Dashboard on the owner's computer](documentation/DECISIONS.md#adr-3-edit-through-a-dashboard-that-runs-only-on-the-owners-computer) | No public admin page to attack | Editing needs a computer with the repository |
+| [CSS 3D instead of WebGL](documentation/DECISIONS.md#adr-4-draw-the-3d-view-with-css-transforms) | Cards stay normal, focusable page elements | No lighting or true depth sorting |
+| [Media kept in git](documentation/DECISIONS.md#adr-7-resize-pictures-in-the-browser-and-keep-media-in-git) | No storage service | The repository keeps growing |
+
+All eight are in the [decision records](documentation/DECISIONS.md).
+
+## Tech stack
+
+HTML · CSS 3D transforms · JavaScript modules · Node.js (standard library only) · GitHub Pages · Cloudflare DNS · Google Fonts
+
+## Quickstart
+
+You need [Node.js](https://nodejs.org) (LTS), [Git](https://git-scm.com) and a modern browser. There is nothing to install.
+
+```bash
+git clone https://github.com/nyx-ulrix/liewjiaen.com.git
+cd liewjiaen.com
+node server.js --no-open
 ```
 
-### Editing and publishing
+Open `http://127.0.0.1:7420/` for the site or `http://127.0.0.1:7420/admin/` for the dashboard. On Windows you can double-click `Portfolio.cmd` instead.
 
-```mermaid
-sequenceDiagram
-  actor You
-  participant D as Dashboard (browser)
-  participant S as server.js
-  participant G as GitHub
-  participant P as GitHub Pages
-  You->>D: Edit a field or drop pictures
-  D->>S: PUT /api/data (400 ms after the last keystroke)
-  S->>S: Write data.json.tmp, then rename it over data.json
-  D->>S: POST /api/upload (WebP up to 1600 px and a 480 px thumbnail)
-  You->>D: Publish to GitHub Pages
-  D->>S: POST /api/publish
-  S->>G: git add docs, commit "Update portfolio", push
-  G->>P: Build docs/ from main (about a minute)
-  P-->>You: Live at liewjiaen.com
+To add or change a project, follow [Adding and editing entries](ADDING-ENTRIES.md).
+
+## Configuration
+
+There are no secrets or config files. Set the `PORT` environment variable to use another port. The name, links, colours and all other content are in `docs/data.json`. [Every field](documentation/API.md#content-file)
+
+## Testing
+
+There is no automated test suite. Changes are checked by hand against a short [checklist](documentation/DEVELOPMENT.md#check-a-change).
+
+## Deployment
+
+GitHub Pages serves the `docs/` folder of `main` and rebuilds about a minute after each push. The dashboard's Publish button commits and pushes that folder. [Hosting and domain setup](documentation/DEVELOPMENT.md#hosting-and-domain)
+
+## Known limits
+
+- Projects need JavaScript to appear.
+- Pictures and videos are stored in git, so the repository gets larger over time.
+- The dashboard has no password. It accepts connections only from the same computer.
+
+[All known limits](documentation/ARCHITECTURE.md#known-limits)
+
+## Project structure
+
+```text
+docs/                 The live site. Everything in this folder is public.
+  index.html          Page shell; picks the view and theme before the first paint
+  app.js              Spiral, titles, popups, contact and terminal
+  style.css           Light and dark themes, layout
+  data.json           All content: owner, projects, resume
+  uploads/            Pictures and videos, each with a -t.webp thumbnail
+  pixelpad/           Separate page and downloads for the PixelPad app
+  CNAME, .nojekyll    GitHub Pages settings
+admin/                Dashboard (never published)
+server.js             Local server: saves, uploads and publishes
+Portfolio.cmd         Starts the dashboard on Windows
+documentation/        Guides, diagrams and screenshots
+components/sphere/    The first landing page, kept for reference
+graphify-out/         Generated map of the code
 ```
 
-The server only answers on `127.0.0.1`, rejects other host names, and requires an `X-GM` header on every API call, so other websites can't reach it.
+## Documentation
 
-## Repository layout
+These guides are in `documentation/` because `docs/` is the live website.
 
-```
-docs/                 the live site (GitHub Pages serves this folder)
-  index.html          page shell; picks the view and theme before first paint
-  app.js              everything that moves: spiral, titles, popups, contact, terminal
-  style.css           light and dark themes, layout
-  data.json           all content: site, projects, resume
-  uploads/            pictures and videos, each with a -t.webp thumbnail
-  favicon.svg, CNAME
-admin/                the dashboard (local only, never published)
-server.js             local server for the dashboard: saves, uploads, publishes
-Portfolio.cmd         double-click to start the dashboard
-ADDING-ENTRIES.md     how to add and publish entries
-components/sphere/    the old sphere view, kept for reference and not published
-graphify-out/         knowledge graph of the code (GRAPH_REPORT.md, graph.html, graph.json)
-```
+| Document | What it covers |
+| --- | --- |
+| [Visitor guide](documentation/USER_GUIDE.md) | Spiral controls and every terminal command |
+| [Adding and editing entries](ADDING-ENTRIES.md) | Changing content with the dashboard or by hand |
+| [Architecture](documentation/ARCHITECTURE.md) | Diagrams, security, services and known limits |
+| [Data and API reference](documentation/API.md) | The content file, media files and the dashboard's API |
+| [Decision records](documentation/DECISIONS.md) | Why the main choices were made and what they cost |
+| [Development guide](documentation/DEVELOPMENT.md) | Running, changing, checking and publishing the site |
+| [Troubleshooting](documentation/TROUBLESHOOTING.md) | Fixes for the site, dashboard and publishing |
+| [Handover](HANDOVER.md) | Current state, open items and things to watch |
+| [Sphere view](components/sphere/README.md) | The archived first landing page |
+| [Code map](graphify-out/GRAPH_REPORT.md) | Generated report on how the code connects |
+
+## Credits
+
+Typefaces: Host Grotesk, DM Mono and JetBrains Mono, served by Google Fonts.
