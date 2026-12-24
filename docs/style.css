@@ -149,8 +149,8 @@ h3 { margin: 18px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--lin
 #count svg { display: block; width: 24px; overflow: visible } /* height set from JS */
 /* Cards: the cover image/video fills the card; projects without one get a typographic card. */
 .tile { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); padding: 0; overflow: hidden; background: var(--sp-card); border: 0; border-radius: 0; color: var(--sp-ink); cursor: pointer }
-.tile > img, .tile > video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: filter .3s }
-.tile:hover > img, .tile:hover > video { filter: brightness(1.15) }
+.tile > img, .tile > video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: scale .3s cubic-bezier(.45, 0, .55, 1) } /* quadratic ease in-out */
+.tile:hover > img, .tile:hover > video { scale: 1.04 } /* zooms inside the card; no brightness change, it clips light screenshots */
 .tile:focus-visible { outline: 2px solid var(--sp-ink); outline-offset: -2px }
 .tile .ph { display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 9% 10%; text-align: left;
   background: radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--sp-ink) 10%, transparent), transparent 62%), var(--sp-card) }
