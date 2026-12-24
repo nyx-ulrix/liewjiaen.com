@@ -25,7 +25,7 @@ Malcolm Liew Jia En's portfolio at https://liewjiaen.com. It's a static site wit
 - **Content:** double-click `Portfolio.cmd`. The dashboard opens at http://127.0.0.1:7420/admin/, or on a free port if Windows has reserved 7420. Every edit saves to `docs/data.json` on its own. **Publish** runs `git add docs`, commits, and pushes.
 - **Code:** edit `docs/index.html`, `docs/app.js` and `docs/style.css` directly. To preview, run `node server.js --no-open` and open http://127.0.0.1:7420/.
 - **Check a deploy:** `gh api repos/nyx-ulrix/liewjiaen.com/pages/builds/latest --jq .status` prints `built` when the build is done. After that, press Ctrl+F5 on the live site.
-- **Code map:** after code changes, refresh `graphify-out/` with graphify.
+- **Code map:** after code changes, refresh `graphify-out/` with graphify, and commit the graph, report and manifest but not its `cache/`.
 - **New PixelPad release:** in the PixelPad repo, raise both `versionName` and `versionCode`, rebuild, and run `python site/build_site.py`. Then copy `site/dist/*` into `docs/pixelpad/` here, remove the previous version's files, and push. Updates only reach phones once this push is live. The new `versionName` has to be higher than the old one, because the updater compares names (see item 1).
 
 ## Gotchas
@@ -38,8 +38,3 @@ Malcolm Liew Jia En's portfolio at https://liewjiaen.com. It's a static site wit
 - Each browser stores its own view and theme in `localStorage`. Chat apps cache link previews, sometimes for a day.
 - Below 800 px wide the site shows its phone layout. Take desktop screenshots in a wider window.
 - `node --check docs/app.js` fails on top-level await. Copy the file to `.mjs` first.
-
-## Rules the owner set
-
-- No co-author trailers or tool credits in commits or anywhere in the repo.
-- Commit `graphify-out/` (graph, report, manifest), but not its `cache/`.
