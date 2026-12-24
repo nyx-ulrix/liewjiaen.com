@@ -16,7 +16,7 @@
       "year": "2026",
       "type": "Hackathon",
       "tools": "TypeScript, React, Vite, Node.js, Supabase, PostgreSQL, Vercel, Google Calendar API, Google Gemini",
-      "links": "Live demo | https://pathfinder-seven-red.vercel.app/?demo#discover\nSlides | https://canva.link/h89w9x35qgyd5cz",
+      "links": "Live demo | https://hirememaybe.liewjiaen.com/?demo#discover\nSlides | https://canva.link/h89w9x35qgyd5cz",
       "text": "Won first place in Youth Employability at the 2026 Youth Impact Hack Social Impact Hackathon with Team Stress Relief.\nBuilt the original web app on React, Vercel and Supabase, with LinkedIn and Indeed search and AI-tailored résumés.\nDeveloped the skill passport, which turns the skills in saved jobs into stamps and shows which ones are still missing.\nMatched SkillsFuture courses to skill gaps, using Google Calendar free times and interview dates to rank sessions.\nAdded a career events tab that matches CareersHorizon fairs to the user's target roles.\nSecured each account's data with Postgres row-level security, and used revision-checked saves so two devices can edit at once.\nWorked with teammates who redesigned it as Hire Me Maybe, adding swipe discovery, peer networks and a guest demo that needs no account.",
       "images": [
         "hire-me-maybe.webp",
