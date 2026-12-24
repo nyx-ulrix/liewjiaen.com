@@ -11,6 +11,22 @@
   },
   "projects": [
     {
+      "title": "Hire Me Maybe",
+      "tagline": "Swipe for jobs, then close the skill gaps · Youth Impact Hack 2026, 1st place",
+      "year": "2026",
+      "type": "Hackathon",
+      "tools": "TypeScript, React, Vite, Node.js, Supabase, PostgreSQL, Vercel, Google Calendar API, Google Gemini",
+      "links": "Live demo | https://pathfinder-seven-red.vercel.app/?demo#discover\nSlides | https://canva.link/h89w9x35qgyd5cz",
+      "text": "Won first place in Youth Employability at the 2026 Youth Impact Hack Social Impact Hackathon with Team Stress Relief.\nBuilt the original web app on React, Vercel and Supabase, with LinkedIn and Indeed search and AI-tailored résumés.\nDeveloped the skill passport, which turns the skills in saved jobs into stamps and shows which ones are still missing.\nMatched SkillsFuture courses to skill gaps, using Google Calendar free times and interview dates to rank sessions.\nAdded a career events tab that matches CareersHorizon fairs to the user's target roles.\nSecured each account's data with Postgres row-level security, and used revision-checked saves so two devices can edit at once.\nWorked with teammates who redesigned it as Hire Me Maybe, adding swipe discovery, peer networks and a guest demo that needs no account.",
+      "images": [
+        "hire-me-maybe.webp",
+        "hire-me-maybe-2.mp4",
+        "hire-me-maybe-3.webp",
+        "hire-me-maybe-4.webp"
+      ],
+      "writeup": "When you're a student looking for a first job, the listing tells you what you're missing but not what to do about it. Hire Me Maybe is our team's answer: find a job you like, see which of its skills you can already show, then get a project or course to cover the rest.\n\nYou swipe through openings one at a time and like, pass or save them. Pick a job and your skill passport shows its skills as stamps, some earned and some still grey. Tap a grey one and you get courses, workshops and a project brief you can finish and add to your résumé. There are also peer projects, career fairs and an application tracker.\n\nI built the original web app, called Pathfinder, starting from my own AutoResume. I moved it to Vercel and Supabase and added the passport, course matching, career events and guided setup. The part I like most is the course matching: it checks your free time in Google Calendar and favours sessions that finish before your interview. The database decides what each account can read, so the API works as the signed-in user and never needs a master key. My teammates then reshaped it into Hire Me Maybe, with the swipe deck, the illustrated stamps, the networks and the demo.\n\nWe won first place in Youth Employability at the 2026 Youth Impact Hack. The team was Beckham Kang, Pyie Sone Khaing Min, Himanshu Sharma and me, with branding support from Alixis Low. The live demo runs on fictional jobs and people, so you can try everything without signing in."
+    },
+    {
       "title": "Extraction Theory",
       "tagline": "Coffee brew log and dial-in tracker that keeps your data in your own Google Sheet",
       "year": "2026",
@@ -591,6 +607,12 @@
     {
       "name": "Hackathons",
       "items": [
+        {
+          "title": "Youth Impact Hack 2026 · 1st place, Youth Employability",
+          "org": "",
+          "when": "2026",
+          "text": "Won first place with Team Stress Relief for \"Hire Me Maybe\", a web application that helps students find jobs, see which required skills they are missing, and close the gaps with courses and portfolio projects."
+        },
         {
           "title": "SMU Agnes AI Hackathon 2026",
           "org": "",
