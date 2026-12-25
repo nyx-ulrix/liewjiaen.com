@@ -8,7 +8,7 @@ Malcolm Liew Jia En's portfolio at https://liewjiaen.com. It's a static site wit
 
 ## Where things stand
 
-- **Git:** `main` is the live branch. The last site change is `6868eee` (2026-12-24, a slight zoom on hover for project cards).
+- **Git:** `main` is the live branch. The last site change is `dfb4874` (2026-12-24, a slight zoom on hover for project cards).
 - **Content** (`docs/data.json`): 30 projects, newest first (Hire Me Maybe, Extraction Theory, Study Guide, Badnotes, HawkerHub, ...), and 5 resume sections: Skills, Experience, Education, Hackathons, Leadership. Pictures and videos are in `docs/uploads/` (248 files, 64 MB).
 - **Views:** the landing page is the Spiral view. Developer mode is a Linux-style terminal; it opens from the top bar, from a link ending in `#dev`, or from the last view the visitor used. The old sphere view is archived in `components/sphere/` and isn't published.
 - **PixelPad subsite** (`docs/pixelpad/`, live at https://liewjiaen.com/pixelpad/): the PixelPad 1.0.1 page with the APK, the Windows `.exe` (PixelPad Desk), `SHA256SUMS.txt`, the `latest.json` update feed the app checks, plus `architecture.html` and `privacy.html`. These files are built in the PixelPad repo ([nyx-ulrix/pixelpad](https://github.com/nyx-ulrix/pixelpad), private) and copied here. That repo has its own `HANDOVER.md`.
@@ -16,7 +16,7 @@ Malcolm Liew Jia En's portfolio at https://liewjiaen.com. It's a static site wit
 
 ## Needs your decision or action
 
-1. **PixelPad 1.5.0 is withdrawn.** It was live on `/pixelpad/` for about 8 hours on 2026-10-20 (`fdeb503`) before the numbering restarted at 1.0.0 (`6a29bb0`). The page, downloads and `latest.json` now offer 1.0.1. The one leftover: the app's updater (`Updater.kt`, `newer()`) compares version names number by number, so a phone that installed 1.5.0 won't be offered 1.0.x through 1.5.0. Anyone in that spot installs the current version from the page once by hand, which works because `versionCode` kept going up.
+1. **PixelPad 1.5.0 is withdrawn.** It was live on `/pixelpad/` for about 8 hours on 2026-10-20 (`eab5cd7`) before the numbering restarted at 1.0.0 (`6f831c5`). The page, downloads and `latest.json` now offer 1.0.1. The one leftover: the app's updater (`Updater.kt`, `newer()`) compares version names number by number, so a phone that installed 1.5.0 won't be offered 1.0.x through 1.5.0. Anyone in that spot installs the current version from the page once by hand, which works because `versionCode` kept going up.
 2. **Release binaries live in git.** `.git` is about 84 MB. Each PixelPad release adds about 21 MB (the Desk `.exe` alone is 20 MB), and deleted versions stay in git history. That's fine for now. Look at it again if the repo gets close to 1 GB or a single file gets close to 50 MB (GitHub warns at 50 MB and rejects files over 100 MB). The usual fix would be a public releases repo, because the PixelPad repo is private.
 3. **"On Steam coming soon"** on the PixelPad page is a placeholder. Replace it with the link when the store page exists (edit it in the PixelPad repo's site source, not here).
 

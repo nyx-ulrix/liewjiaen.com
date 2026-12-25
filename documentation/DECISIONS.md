@@ -75,4 +75,4 @@ The decisions that shape the code, with what each one costs. They were written u
 
 - **Context.** A retro operating-system look was built on a branch and merged.
 - **Decision.** Revert it a day later and return to the earlier design.
-- **Trade-off.** The site keeps one consistent style. The experiment stays in the git history (`d461aa3`) if it is wanted again.
+- **Trade-off.** The site keeps one consistent style. The experiment stays in the git history (`7c7704d`) if it is wanted again.
