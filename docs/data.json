@@ -68,7 +68,7 @@
       "year": "2026",
       "type": "Passion project",
       "tools": "TypeScript, React, Canvas, PWA, IndexedDB, Capacitor, Java, C#, Google Drive API, WebRTC",
-      "links": "Download | https://badnotes.liewjiaen.com",
+      "links": "Website | https://badnotes.liewjiaen.com",
       "text": "Built a Goodnotes-style handwriting, PDF and whiteboard app in TypeScript and React, shipped as a PWA, a Capacitor Android app and a C# Windows app from one codebase.\nWrote a pressure-sensitive ink engine on Canvas with draw-and-hold shape recognition, lasso editing, tables, charts and PDF export that keeps the original vector pages.\nDesigned two-way, offline-first Google Drive sync with offload, synced Trash, tombstoned deletes and nightly library backups, using only the non-sensitive drive.file scope.\nImplemented live multi-device editing over encrypted WebRTC DataChannels, paired by QR code and reconnecting through an encrypted Drive mailbox, with no server.\nWrote Android plugins in Java for native Google sign-in, a background sync foreground service, ML Kit OCR and stylus buttons, and a self-updating Windows app and installer in C#.\nBuilt an AI study assistant with BM25 retrieval over folders, cited answers and spaced-repetition quizzes, using bring-your-own Claude, OpenAI or Gemini keys or a local Claude Code CLI bridge.\nAdded importers for Goodnotes, Notewise, Word and zipped Drive exports, a draw.io-compatible diagram editor with Mermaid and ELK layout, and Markdown with LaTeX.",
       "images": [
         "badnotes-2.webp",
